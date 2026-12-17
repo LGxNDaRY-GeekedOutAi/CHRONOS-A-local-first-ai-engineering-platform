@@ -12,25 +12,32 @@
 
 ---
 
+## Executive Summary
+
+CHRONOS is a **persistent, self-directed technical collaborator** that runs entirely on the operator's own hardware. It is not a chat assistant with a code window attached — it is an **execution platform with an agent in the middle of it**. Hand it an engineering objective and it will decompose the objective, gather context, apply real edits, execute the result, inspect what actually happened, correct itself, and keep going across many bounded work segments until the objective is met — or until it can state precisely which quality gate it could not clear, and why.
+
+The platform is built on four convictions that together form its durable advantage:
+
+| Conviction | What it means in practice |
+| --- | --- |
+| **Autonomy must be bounded, not unlimited** | Every action runs inside iteration caps, per-operation timeouts and wall-clock turn budgets. |
+| **Memory is a substrate, not a feature** | Transcripts, compressed context, durable facts, archival search and crash-recovery state form a layered persistence stack. |
+| **Verification is part of generation** | A claim is not complete when the model asserts it — it is complete when it has been exercised against reality through defined gates. |
+| **Local-first is a hard constraint** | State, retrieval, embeddings, voice and execution run on your machine. Remote inference is optional, never a dependency. |
+
+A dedicated local GPU compute service extends the platform from source code to **compiled machine code**: code and text fingerprinting, a private embedding model behind memory search, a compiler-idiom classifier, and a multi-console translation factory whose output correctness is *proven by recompilation rather than asserted*.
+
+**Why it matters commercially:** CHRONOS addresses the reliability gap in autonomous AI agents — the reason most agent deployments stall at demos — by making verification, bounded autonomy and crash-consistent recovery first-class architectural properties. Because everything runs on the operator's hardware, it is naturally suited to privacy-sensitive, regulated and air-gapped environments where cloud agent platforms cannot go.
+
+---
+
 ## 1. What CHRONOS Is
 
 CHRONOS is a **persistent, self-directed technical collaborator** that runs entirely on the operator's own hardware.
 
-It is not a chat assistant with a code window attached to it — it is an execution platform with an agent in the middle of it. Hand it an engineering objective and it will decompose the objective, gather the context it needs, apply real edits to your workspace, execute the result, inspect what actually happened, correct itself, and keep going across many bounded work segments until the objective is met — or until it can state precisely which quality gate it could not clear, and why.
-
-It is built around four convictions:
-
-| Conviction | What it means in practice |
-| --- | --- |
-| **Autonomy must be bounded, not unlimited** | Every action runs inside iteration caps, per-operation timeouts and wall-clock turn budgets. An agent that runs indefinitely is not reliable; an agent that stops at observable, provable limits is. |
-| **Memory is a substrate, not a feature** | Session transcripts, compressed context, durable facts, archival search and crash-recovery state form a layered persistence stack — not a single scrollback buffer. |
-| **Verification is part of generation** | An engineering claim is not complete when the model asserts it. It is complete when it has been exercised against reality through defined gates. |
-| **Local-first is a hard constraint** | State, retrieval, embeddings, voice and execution run on your machine. Remote inference is an optional, explicitly configured capability — never a dependency. |
-
-A newer capability layer extends that reach from source code to compiled machine code. A dedicated GPU compute service runs locally and always-on, taking on fingerprinting of code and text, running the private embedding model behind memory search, and hosting the classifier for compiler idioms. On top of that service sits a multi-console translation factory — interpreters for the classic consoles, a shared intermediate representation, and output whose correctness is proven by recompilation rather than asserted — plus a detective toolkit for reading artifacts CHRONOS did not author: compiler fingerprinting, jump-table resolution, and vtable scanning.
+It is built around the four convictions above. A newer capability layer extends that reach from source code to compiled machine code. A dedicated GPU compute service runs locally and always-on, taking on fingerprinting of code and text, running the private embedding model behind memory search, and hosting the classifier for compiler idioms. On top of that service sits a multi-console translation factory — interpreters for the classic consoles, a shared intermediate representation, and output whose correctness is proven by recompilation rather than asserted — plus a detective toolkit for reading artifacts CHRONOS did not author: compiler fingerprinting, jump-table resolution, and vtable scanning.
 
 None of it changes the contract above. Every translation, every identity claim and every inference still has to be exercised against reality through a gate before it counts, and none of the work ever leaves the machine.
-
 
 ---
 
@@ -91,7 +98,7 @@ None of it changes the contract above. Every translation, every identity claim a
 - **Fingerprint anything** — every function or passage is reduced to a numeric fingerprint on local hardware, so anonymous code can be matched against known libraries in milliseconds instead of hours of manual review.
 - **Translate console machine code into clean C++** — per-console interpreters feed a single shared intermediate representation, and generated output is compiled and compared against the original behavior before it is accepted.
 - **Recover intent from stripped binaries** — compiler fingerprinting, jump-table resolution and vtable scanning, each under a strict propose-and-prove rule in which a solver must confirm every claim.
-- These capabilities are described in full in section 10, and every one of them runs on the operator's own hardware.
+- These capabilities are described in full in section 12, and every one of them runs on the operator's own hardware.
 
 ---
 
@@ -102,6 +109,7 @@ graph TD
     subgraph SURFACE[Operator Surfaces]
         DESKTOP[Desktop Interface<br/>editor · terminal · voice]
         CONSOLE[Command-Line Surface]
+        MOBILE[Mobile Companion<br/>approvals · alerts · supervision]
     end
 
     subgraph CONTROL[Gateway Control Plane]
@@ -141,8 +149,15 @@ graph TD
         COMPUTE[GPU Compute Service<br/>fingerprints · embeddings · idiom classifier]
     end
 
+    subgraph OPS[Autonomous Operations]
+        SENTINEL[Host &amp; Service Anomaly Detection]
+        WATCHDOG[Self-Healing &amp; Self-Monitoring]
+        WATCHMAN[Out-of-Band Availability Monitor]
+    end
+
     DESKTOP --> CONTROL
     CONSOLE --> CONTROL
+    MOBILE --> CONTROL
     CONTROL --> BRAIN
     SEG --> T5
     LOOP --> TOOLS
@@ -151,6 +166,7 @@ graph TD
     BRAIN <--> INFER
     TOOLS --> MEMORY
     EMB -. runs on .-> COMPUTE
+    OPS -. observes .-> CONTROL
 ```
 
 **The defining structural property is a single long-lived control plane** to which every operator surface attaches as a thin client. Because authority to act on a session is arbitrated centrally through durable leases, multiple surfaces can watch the same conversation concurrently while only one writer can ever drive it — eliminating duplicate or contradictory responses, and letting a dead process's held authority be reclaimed automatically through lease expiry so the system cannot wedge itself into an unresponsive session.
@@ -171,7 +187,7 @@ CHRONOS encodes an explicit **pre-completion verification discipline**: an engin
 
 The architectural significance is that quality standards are **externalised into executable checks** rather than left in prose. The same tools used to build are the tools used to prove the build is correct.
 
-The discipline extends to the recompilation toolchain described in section 10: no translation is accepted until its generated output has been compiled and compared against the original behavior, and no detective finding is published until a mathematical solver has proved it.
+The discipline extends to the recompilation toolchain described in section 12: no translation is accepted until its generated output has been compiled and compared against the original behavior, and no detective finding is published until a mathematical solver has proved it.
 
 ---
 
@@ -196,12 +212,16 @@ Compaction is **lossless at the archive level**: the model works from a dense sy
 - **Air-gapped inference.** The dedicated GPU compute service — code and text fingerprinting, the private embedding model and the compiler-idiom classifier — runs on the operator's machine only, keeps every model and fingerprint index on local storage, and serves nothing from outside the box.
 - **Origin allowlisting.** Browser-facing origins are strictly allowlisted to local application contexts, so a remote or arbitrary web page cannot drive the local control surface even while you browse.
 - **Sandboxed execution.** File capabilities operate inside an enforced path sandbox anchored to your chosen root; command execution sits behind an explicit policy layer.
+- **Self-protection.** The platform's own program files are read-only to the agent by default, so it cannot be talked into modifying or deleting its own implementation. An optional OS-level lock adds defense in depth.
 - **Injection-resistant context.** Tool output passes through a sanitization stage before entering model context, limiting indirect prompt-injection and control-character abuse from retrieved files or fetched pages.
 - **Bounded blast radius.** Permission tiers, iteration caps, timeouts and delegation-depth limits are enforced in the execution engine itself, so they hold regardless of what the model attempts.
 - **Declared permission tiers.** Every capability is classified by consequence level — read, write, execute — with the highest tier governed by explicit configuration. Classification is a property of the capability declaration, not an inference made at call time.
+- **Zero-leak secret handling.** Credentials live in the operating system's encrypted vault, are never exposed to the model or transcripts, and are automatically scrubbed from tool output; every access is audit-logged.
 - **Process isolation.** Speech recognition, native execution, terminal sessions and browser automation run in separate worker or pseudo-terminal contexts, so their failure degrades a single capability instead of terminating the platform.
 - **Auditable by construction.** Orchestration decisions, tool invocations, delegations and compactions all emit structured records carrying trace, session and turn correlation identifiers — so what the agent did, and why it stopped, is reconstructable after the fact without runtime instrumentation.
 - **Testable without exposure.** The verification suite operates hermetically with deterministic scripted backends, exercising routing, handoff, error and budget behaviour without outbound network calls or live credentials.
+
+A fuller treatment is in [Security & Privacy](docs/security_and_privacy.md).
 
 ---
 
@@ -219,6 +239,7 @@ Compaction is **lossless at the archive level**: the model works from a dense sy
 | --- | --- |
 | **Desktop interface** | Native shell with embedded code editor, live workspace tree, interactive terminal, voice input/output and visual inspection |
 | **Command-line surface** | Interactive and one-shot operation against the same control plane and the same durable state |
+| **Mobile companion** | Remote approvals, alert review and lightweight supervision over a private network — no cloud push dependency |
 | **Gateway control plane** | Long-lived host process arbitrates every session, holds all durable state, and dispatches scheduled work |
 | **Translation inspector** | Three-pane view of a translation in progress — original code, intermediate representation with clickable correction badges, and generated C++ — with human override of any automatic decision |
 
@@ -239,11 +260,23 @@ All surfaces share one body of state. A task started from the command line is ob
 
 ---
 
-## 10. GPU Similarity & Recompilation Toolchain
+## 10. Autonomous Operations
+
+Three cooperating monitors keep the platform — and the machine it runs on — healthy, each with a deliberately narrow mandate:
+
+- **Sentinel — host & service anomaly detection.** Quietly watches system event logs, running processes, open network ports, disk headroom and hardware telemetry. It learns rolling per-metric baselines, deduplicates repeat alerts by signature, correlates against past incidents, and prepares suggested remediation runbooks — but **never changes the system or runs a repair without explicit operator approval**.
+- **Watchdog — self-healing & self-monitoring.** Watches CHRONOS itself: gateway heartbeats, scheduler lag, database integrity, stuck turns, leaked leases, failing tools and provider errors. It invokes only **deterministic, pre-tested healers**, capped at a bounded number of attempts with mandatory verification, and **auto-quarantines** any healer that misbehaves. It never touches operator data.
+- **Watchman — out-of-band availability monitor.** A standalone, zero-dependency monitor that runs on a *second* machine and pages the operator directly (push, messaging or email) if the primary host goes dark — distinguishing "the application crashed" from "the whole machine went dark." Strictly detection and paging; never remediation.
+
+Together they form an operations story most agent platforms lack: the system monitors itself, heals itself within strict bounds, and still alerts you from outside when the box itself fails.
+
+---
+
+## 11. GPU Similarity & Recompilation Toolchain
 
 A dedicated set of local-only subsystems extends CHRONOS from code *reading* to code *rebuilding*. Everything below runs on the operator's own hardware; nothing is uploaded anywhere.
 
-### 10.1 Dedicated Compute Service
+### 11.1 Dedicated Compute Service
 
 One GPU is reserved exclusively for CHRONOS similarity work and hosts a local-only inference service that:
 
@@ -253,18 +286,18 @@ One GPU is reserved exclusively for CHRONOS similarity work and hosts a local-on
 
 The service starts automatically alongside the gateway, is health-checkable at any time, and keeps all models and fingerprint indexes on the operator's data drive.
 
-### 10.2 Multi-Console Translation Factory
+### 11.2 Multi-Console Translation Factory
 
 A modular lift-and-rebuild pipeline turns console machine code into clean, compilable C++:
 
 - **Per-console interpreters** (PS3 CPU and SPU, GameCube/Wii, Xbox 360, N64, PS1/PS2, Dreamcast) model each architecture's quirks faithfully instead of glossing over them.
 - **One shared intermediate representation** — every console is translated through a single tidy IR before reaching output, so adding a new console means adding one interpreter, not rebuilding the pipeline.
-- **Automatic passes** remove stale CPU bookkeeping flags, resolve endianness per value by usage analysis (flip / keep / treat as packed flags), and rebuild console vector math with modern fast-math instructions.
+- **Automatic passes** remove stale CPU bookkeeping flags, resolve endianness per value by usage analysis, and rebuild console vector math with modern fast-math instructions.
 - **Proven output** — generated C++ is compiled into a real program and compared against the original behavior before any translation is accepted.
 
 A three-pane inspection view (original code → intermediate representation with clickable correction badges → final C++) lets a human override any automatic decision, and the same factory is available to the AI through commands.
 
-### 10.3 Detective Toolkit
+### 11.3 Detective Toolkit
 
 Three cooperating analyzers recover intent from stripped binaries:
 
@@ -274,13 +307,63 @@ Three cooperating analyzers recover intent from stripped binaries:
 
 All three follow a strict propose-and-prove rule: the AI may *propose* a hypothesis, but a mathematical solver must *prove* every result before anything reaches the output. Findings persist in the local database and are reused across sessions.
 
-### 10.4 Verification & Reach
+### 11.4 Verification & Reach
 
 Every accepted lift passes the same quality gates as the rest of the platform, and each successful translation is logged with its inputs, outputs, and test results — passively building a dataset that could one day fine-tune CHRONOS's own models. Because nothing here is hard-wired to games, the same toolchain applies to reviving abandoned software with lost source, malware and security analysis, firmware and IoT auditing, security patch diffing, and license/supply-chain auditing.
 
 ---
 
-## 11. Classification
+## 12. Why Now — Market Context
+
+Three converging trends make local-first autonomous engineering timely:
+
+1. **Open-weight models crossed the capability threshold.** Local and self-hosted inference is now genuinely competitive for a wide range of engineering and analysis tasks, removing the historical reason agents had to live in the cloud.
+2. **The agent reliability gap is the real bottleneck.** Most autonomous-agent deployments stall because they cannot *prove* their work, recover from failure, or stay within safe bounds. Verification, bounded autonomy and crash-consistent recovery — not raw model intelligence — are what productionize agents.
+3. **Privacy, regulation and air-gap requirements are expanding.** Legal, medical, financial, defense and industrial environments increasingly cannot send proprietary source code or sensitive data to third-party clouds. A platform that runs entirely on owned hardware meets a requirement that cloud agents structurally cannot.
+
+CHRONOS is positioned at the intersection of all three: capable local inference, provable autonomous execution, and a hard local-first guarantee.
+
+---
+
+## 13. Competitive Advantage
+
+| Moat | Why it is durable |
+| --- | --- |
+| **Verification as architecture** | Quality gates are externalised into executable checks the agent must pass before completion — not prose it can talk around. This is the single hardest thing to replicate and the core of the reliability story. |
+| **Bounded autonomy** | Iteration caps, timeouts, delegation-depth limits and approval gates are enforced in the execution engine itself, so safety holds regardless of model behavior. |
+| **Local-first by construction** | State, retrieval, embeddings and inference all run on owned hardware — a structural fit for regulated and air-gapped markets that cloud agents cannot serve. |
+| **Memory as a substrate** | A five-tier persistence stack with hybrid recall and crash-consistent recovery turns an agent from a stateless chatbox into a durable collaborator. |
+| **Self-healing operations** | Sentinel, Watchdog and Watchman give the platform an operations and resilience story most agent frameworks lack entirely. |
+| **Unique recompilation toolchain** | A proven-by-recompilation translation factory and propose-and-prove detective toolkit open software-preservation, security-analysis and supply-chain markets with no direct local-first competitor. |
+| **Closed-source IP** | Orchestration heuristics, routing logic, retrieval strategy and verification tooling are proprietary and not disclosed here. |
+
+---
+
+## 14. Documentation
+
+| Document | Audience & scope |
+| --- | --- |
+| [Technical Overview](docs/technical_overview.md) | Architecture, design philosophy, verification discipline, memory model and operational characteristics — *what* the system does and *why*, never *how* it is implemented. |
+| [Use Cases](docs/use_cases.md) | Fourteen real-world application domains across engineering, preservation, operations, security, knowledge work and accessibility. |
+| [Product Guide](docs/product_guide.md) | A plain-English tour of the platform, its safety guards and everyday operation — no jargon assumed. |
+| [Security & Privacy](docs/security_and_privacy.md) | The local-first security posture, permission model and privacy guarantees. |
+
+---
+
+## 15. Roadmap — Direction of Travel
+
+The following directions follow naturally from the architecture already in place; they are stated as intent, not commitment.
+
+- **Packaging & distribution.** Streamlined installation and lifecycle management so the platform is as easy to deploy as the cloud agents it replaces.
+- **Mobile companion maturation.** Deeper supervision, richer alerting and tighter offline resilience for the on-the-go operator surface.
+- **Multi-host orchestration.** Extending the single-control-plane model across several machines, with the out-of-band monitor as the resilience anchor.
+- **Skill ecosystem growth.** A richer catalog of portable, declarative skill bundles that extend the platform without engine changes.
+- **Backend breadth.** Continued expansion of interchangeable local, self-hosted and remote inference backends, validated to behavioral parity.
+- **Translation factory reach.** Additional console targets and broader application of the similarity toolchain to preservation, security and supply-chain analysis.
+
+---
+
+## 16. Classification
 
 CHRONOS is **closed-source, proprietary software**. This document describes *what the system does and why it is designed that way*, never *how it is implemented*. It intentionally contains no source code, no internal module or symbol names, no database schemas, no prompt or persona text, no wire-protocol identifiers, and no configuration values.
 

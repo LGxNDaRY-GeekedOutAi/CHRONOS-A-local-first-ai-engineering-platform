@@ -113,6 +113,19 @@ Capabilities are exposed through a **validated capability registry**, not a hard
 
 Inference backends are **interchangeable first-class peers** — fully local, self-hosted and remote-compatible — with behaviour validated across all three so capabilities do not silently differ by runtime. A dedicated **GPU compute service** runs locally and always-on, hosting code/text fingerprinting, the private embedding model behind memory search, and the compiler-idiom classifier. The platform is multi-GPU aware and degrades automatically to a quantised CPU path when no suitable accelerator is present, so it stays fully functional on modest hardware.
 
+### 2.6 The Studio OS
+
+Work is organised into **task-specific Studios** — coding, binary translation, operations, everyday assistance, research & planning, and an agent web browser — launched from a mission launcher with deterministic intent routing and one-click cross-studio handoffs. Two properties make this safe to compose:
+
+- **Narrowing-only capability profiles.** A Studio profile can only *subtract* capabilities from the operator's configured tool-policy ceiling; it can never widen permissions. Focused working directives are injected per Studio so the agent stays on-task.
+- **User-declared workspaces.** New Studios can be declared as manifests and discovered at runtime, so the workspace set extends without engine changes.
+
+### 2.7 The agent web browser & local tool bridge
+
+The browser Studio gives the agent an **isolated browser of its own**: per-tab session partitions, accessibility-first page grounding with a strict fallback chain, a prompt-injection firewall around all fetched web content, per-domain capability grants, durable action receipts, recorded-and-replayable workflow skills, named persistent profiles with human login handoff, and smart waits with console/network capture.
+
+The same workspace exposes a **local, token-authenticated tool-server endpoint** over a standard open protocol, so external coding agents on the operator's machine can drive authenticated browser tabs directly. The endpoint binds to the local machine only, requires a shared secret compared in constant time, and operates under the same permission and audit discipline as native capabilities.
+
 ---
 
 ## 3. The Verification Discipline

@@ -48,7 +48,7 @@ Permission tiers, iteration caps, per-operation timeouts, wall-clock turn budget
 
 ## 4. Network Posture
 
-- **Loopback confinement.** The control plane and workspace service bind to the local machine only and are not network-reachable by default. Access is gated by a shared secret enforced on every request and compared in constant time to resist timing side channels.
+- **Loopback confinement.** The control plane, workspace service, and the local tool-server endpoint that lets external agents drive the agent browser all bind to the local machine only and are not network-reachable by default. Access is gated by a shared secret enforced on every request and compared in constant time to resist timing side channels.
 - **Origin allowlisting.** Browser-facing origins are strictly allowlisted to local application contexts, so a remote or arbitrary web page cannot drive the local control surface even while you browse.
 - **Egress protection.** Web-retrieval capabilities guard against requests being redirected to private or loopback addresses, limiting server-side request forgery.
 - **Private-network operation.** The mobile companion and second-host monitor operate over the home network or a private VPN; the primary host is never exposed to the public internet.
@@ -57,7 +57,7 @@ Permission tiers, iteration caps, per-operation timeouts, wall-clock turn budget
 
 ## 5. Injection Resistance
 
-Tool output — from retrieved files, fetched pages or command results — passes through a **sanitization stage before entering model context**, limiting indirect prompt-injection and control-character abuse. High-consequence operations still surface for explicit human approval, so a successfully injected instruction cannot silently trigger a write or execute action when approvals are enabled.
+Tool output — from retrieved files, fetched pages or command results — passes through a **sanitization stage before entering model context**, limiting indirect prompt-injection and control-character abuse. The agent browser adds a dedicated firewall: all fetched web content is wrapped as untrusted *data* that can never be interpreted as instructions, and every site the agent acts on requires an explicit per-domain capability grant with a durable receipt. High-consequence operations still surface for explicit human approval, so a successfully injected instruction cannot silently trigger a write or execute action when approvals are enabled.
 
 ---
 

@@ -355,9 +355,14 @@ CHRONOS is positioned at the intersection of all three: capable local inference,
 | Document | Audience & scope |
 | --- | --- |
 | [Technical Overview](docs/technical_overview.md) | Architecture, design philosophy, verification discipline, memory model and operational characteristics — *what* the system does and *why*, never *how* it is implemented. |
+| [Studios](docs/studios.md) | The Studio OS: the six task-specific workspaces, the narrowing-only safety model, mission launcher, cross-studio handoffs, and custom user-declared workspaces. |
+| [Agent Browser & Local Tool Bridge](docs/agent_browser.md) | The agent's isolated browser: accessibility-first grounding, injection firewall, domain grants, workflow skills, persistent profiles, and the local tool-server endpoint for external agents. |
+| [Model & Provider Support](docs/model_support.md) | The universal autonomous-model harness: supported local runners and cloud APIs, capability profiles, tool-call fallback, role-based failover, and the conformance benchmark. |
+| [Autonomous Operations](docs/operations.md) | Sentinel, Watchdog and Watchman in depth: baselines, deterministic healers, quarantine, argument-bound approvals, scheduling, and the operations dashboard. |
 | [Use Cases](docs/use_cases.md) | Fourteen real-world application domains across engineering, preservation, operations, security, knowledge work and accessibility. |
 | [Product Guide](docs/product_guide.md) | A plain-English tour of the platform, its safety guards and everyday operation — no jargon assumed. |
 | [Security & Privacy](docs/security_and_privacy.md) | The local-first security posture, permission model and privacy guarantees. |
+| [FAQ](docs/faq.md) | Direct answers on safety, privacy, reliability, model support, hardware requirements, and extensibility. |
 
 ---
 

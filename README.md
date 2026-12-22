@@ -105,7 +105,7 @@ None of it changes the contract above. Every translation, every identity claim a
 ### 2.10 Rebuild compiled code, not just source
 - **Fingerprint anything** — every function or passage is reduced to a numeric fingerprint on local hardware, so anonymous code can be matched against known libraries in milliseconds instead of hours of manual review.
 - **Translate console machine code into clean C++** — per-console interpreters feed a single shared intermediate representation, and generated output is compiled and compared against the original behavior before it is accepted.
-- **Recover intent from stripped binaries** — compiler fingerprinting, jump-table resolution and vtable scanning, each under a strict propose-and-prove rule in which a solver must confirm every claim.
+- **Recover intent from stripped binaries** — neural/heuristic compiler fingerprinting, structural vtable scanning, and algebraic jump-table resolution verified by a mathematical solver under a strict propose-and-prove rule.
 - These capabilities are described in full in section 11, and every one of them runs on the operator's own hardware.
 
 ---
@@ -195,7 +195,7 @@ CHRONOS encodes an explicit **pre-completion verification discipline**: an engin
 
 The architectural significance is that quality standards are **externalised into executable checks** rather than left in prose. The same tools used to build are the tools used to prove the build is correct.
 
-The discipline extends to the recompilation toolchain described in section 11: no translation is accepted until its generated output has been compiled and compared against the original behavior, and no detective finding is published until a mathematical solver has proved it.
+The discipline extends to the recompilation toolchain described in section 11: no translation is accepted until its generated output has been compiled and compared against the original behavior, and jump-table reconstructions are not accepted until a mathematical solver has proved them.
 
 ---
 
@@ -316,7 +316,7 @@ Three cooperating analyzers recover intent from stripped binaries:
 - **Jump-table resolution** — reconstructs hidden indirect-jump tables algebraically, verifies every destination points to real code, and rewrites them as readable switch logic.
 - **VTable scanning** — recovers scrambled object tables, candidate class names, and inheritance stubs.
 
-All three follow a strict propose-and-prove rule: the AI may *propose* a hypothesis, but a mathematical solver must *prove* every result before anything reaches the output. Findings persist in the local database and are reused across sessions.
+Compiler fingerprinting combines neural classification with heuristic fallback, vtable scanning performs structural binary and RTTI analysis, and jump-table resolution follows a strict propose-and-prove rule in which a mathematical solver proves target bounds and completeness before rewriting switch logic. All findings persist in the local database and are reused across sessions.
 
 ### 11.4 Verification & Reach
 

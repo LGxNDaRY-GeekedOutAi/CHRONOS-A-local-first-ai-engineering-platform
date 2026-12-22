@@ -23,7 +23,7 @@ Because of this architecture, CHRONOS spans **fourteen distinct application doma
 | --- | --- |
 | **Multi-step feature development** | Decomposes complex features into dependency-ordered sub-agent chains where downstream workers automatically receive upstream summaries. |
 | **Parallel refactoring & multi-module edits** | Runs several independent coding tasks simultaneously in isolated working copies, without ever auto-merging or pushing without review. |
-| **Automated code review & quality gating** | Runs a built-in read-only reviewer to inspect diffs and catch logic bugs before a turn is finished. |
+| **Automated code review & quality gating** | Optionally runs a built-in read-only reviewer (configurable warn or block mode) to inspect diffs and catch logic bugs before a turn is finished. |
 | **Regression, flake & performance guarding** | Compares outputs against saved goldens, tracks flaky-test quarantine, and blocks latency/memory regressions automatically. |
 | **Reproducible smoke-test environments** | Materializes isolated environments strictly from exact-pinned lockfiles and runs tests inside them. |
 | **Safe credential injection** | Injects API tokens or deployment credentials from the OS vault into child commands without ever exposing the secret to the model, chat, or logs. |
@@ -79,7 +79,7 @@ Using the **mobile companion** (native Android, no cloud push dependency):
 ## 6. Personal Knowledge Management, Research & Institutional Memory
 
 - **Persistent cross-session memory.** Combines full-text search with local vector embeddings so CHRONOS remembers project conventions, architecture decisions and past fixes across weeks and months.
-- **Self-maintaining knowledge base.** Runs automated memory decay, pruning, deduplication and contradiction detection so outdated facts don't silently conflict with newer decisions.
+- **Self-maintaining knowledge base.** Runs automated memory decay, non-destructive demotion, deduplication, and optional contradiction detection so outdated facts don't silently conflict with newer decisions without ever deleting your history.
 - **Automatic postmortems & skill harvesting.** Turns resolved incidents or multi-step breakthroughs into structured postmortems and surfaces recurring workflows as reusable skill candidates.
 - **Private document analysis.** Reads and synthesizes local documents, spreadsheets and web extracts without uploading confidential files to third-party clouds.
 

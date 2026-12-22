@@ -160,7 +160,7 @@ A dedicated set of local-only subsystems extends CHRONOS from code *reading* to 
 
 - **Dedicated compute service.** One GPU is reserved for similarity work, hosting a local-only inference service that fingerprints code and text, runs the private embedding model, and hosts the compiler-idiom classifier. All models and fingerprint indexes stay on local storage.
 - **Multi-console translation factory.** A modular lift-and-rebuild pipeline turns console machine code into clean, compilable C++. Per-console interpreters feed a single shared intermediate representation; automatic passes remove stale bookkeeping, resolve endianness by usage analysis and rebuild vector math. Generated output is compiled into a real program and compared against the original behavior before any translation is accepted.
-- **Detective toolkit.** Compiler fingerprinting, jump-table resolution and vtable scanning recover intent from stripped binaries under a strict **propose-and-prove** rule: the AI may propose a hypothesis, but a mathematical solver must prove every result before anything reaches the output.
+- **Detective toolkit.** Neural/heuristic compiler fingerprinting, structural vtable scanning, and algebraic jump-table resolution recover intent from stripped binaries, with jump-table reconstructions governed by a strict **propose-and-prove** rule in which a mathematical solver proves every target before switch logic is emitted.
 
 Because nothing here is hard-wired to games, the same toolchain applies to reviving abandoned software with lost source, malware and security analysis, firmware and IoT auditing, security patch diffing, and license/supply-chain auditing.
 

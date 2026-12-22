@@ -45,7 +45,7 @@ High-consequence operations surface in a unified **approval queue** with:
 
 ## 6. Scheduling & Reactive Triggers
 
-Recurring jobs (cron-style) and reactive triggers (file changes, git hooks) run through the control plane with durable run state, lease-based single-writer guarantees, and retry/status tracking. A scheduled job survives restarts; its history is queryable; its runs are cancellable mid-flight.
+Recurring jobs (cron-style) and reactive triggers (file changes, non-invasive git branch/commit polling) run through the control plane with durable run state, lease-based single-writer guarantees, and retry/status tracking. A scheduled job survives restarts; its history is queryable; its runs are cancellable mid-flight.
 
 ## 7. The Operations Dashboard
 

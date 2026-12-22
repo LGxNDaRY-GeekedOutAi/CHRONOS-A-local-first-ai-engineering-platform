@@ -80,6 +80,30 @@ Inside the recompilation workbench (where CHRONOS helps translate classic consol
 - **Interactive guided tours** let you learn by doing.
 - **Plain confirmations before any write.** Before Plain Mode creates a project, renames a symbol or writes files, it asks you in one clear sentence what will change.
 
+### Studios — *"A Workbench for Every Job"*
+
+Instead of one generic chat window, CHRONOS gives you **six purpose-built workspaces** you pick from a launch screen:
+
+- **Coding** — an AI IDE with a live code editor, terminal, and review queues.
+- **Binary translation** — the recompilation workbench described below.
+- **Operations** — a dashboard for your computer's health, alerts, and scheduled jobs.
+- **Everyday assistance** — a friendly space for letters, reports, and questions, with no developer tools in sight.
+- **Research & planning** — task boards, notes, and research with sources you can check.
+- **Agent browser** — see below.
+
+Two things make this safe: each workspace can only ever take capabilities *away* from the agent, never add them — your main safety settings are the ceiling everywhere — and you can describe your own new workspaces without writing any code.
+
+### Agent Browser — *"The Agent's Own Web Browser"*
+
+CHRONOS gets its own separate browser to work in, so it can use websites for you without touching your personal browser:
+
+- **It sees pages the safe way.** It reads the accessibility structure of a page (the same information screen readers use) rather than guessing from pixels.
+- **Web pages can't give it orders.** Anything fetched from a website is treated as *information*, never as instructions — a page can't talk the agent into doing something you didn't ask for.
+- **You control which sites it may use.** Each website needs an explicit grant before the agent can act on it, and every action leaves a receipt you can review.
+- **Record once, replay forever.** You can record a web workflow once and re-run it later as a reusable skill.
+- **Log in yourself, once.** Named browser profiles let you do a login by hand; the agent keeps using that logged-in session afterwards.
+- **Other programs can borrow it.** With your say-so, other AI tools on your computer can ask CHRONOS to drive its browser tabs — through a local, password-protected door that never touches the internet.
+
 ### Verification, Memory & Multi-Agent Teamwork
 
 Behind the scenes, CHRONOS uses several everyday-sensible safeguards so work stays reliable and clean:

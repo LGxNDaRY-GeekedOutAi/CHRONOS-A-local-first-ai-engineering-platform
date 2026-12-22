@@ -83,6 +83,7 @@ None of it changes the contract above. Every translation, every identity claim a
 - Multi-GPU aware: speech, embedding and inference workloads can be pinned to specific accelerator devices independently, keeping heavy interactive work off the primary compute path.
 - Every accelerator path degrades automatically to a quantised CPU path when no suitable device is present, so the platform stays fully functional on modest hardware instead of failing to start.
 - Interchangeable inference backends — fully local, self-hosted and remote-compatible — treated as first-class peers, with behaviour validated across all three so capabilities do not silently differ by runtime.
+- **A universal autonomous-model harness** sits above the backends: native adapters for the major provider families (not only one wire format), automatic local-runner detection, capability-aware tool packing, structured tool-call fallback with schema-guided self-repair, and role- and studio-aware failover chains. A conformance benchmark scores any candidate backend across five autonomy dimensions — tool calling, multi-step autonomy, edit accuracy, loop recovery and browser grounding — so a backend is trusted only after it is measured.
 
 ### 2.7 Orchestrate the desktop, not just files
 - Inspects and verifies live window state: whether an application survives several seconds of real execution, owns a correctly sized top-level window with the expected identity, and is not an error dialog masquerading as the application.
@@ -94,11 +95,18 @@ None of it changes the contract above. Every translation, every identity claim a
 - Runtime configuration adjustable live, without dropping active sessions or losing state.
 - Interface preferences persist durably and replay on startup, so the environment you configured is the environment that returns after a restart.
 
-### 2.9 Rebuild compiled code, not just source
+### 2.9 Work in purpose-built Studios, not one generic chat
+- **A Studio OS with six task-specific workspaces** — coding, binary translation, operations, everyday assistance, research & planning, and an agent web browser — each launched from a mission launcher with deterministic intent routing and one-click cross-studio handoffs.
+- **Each Studio narrows, never widens, what the agent may do.** A Studio can only subtract capabilities from the operator's configured ceiling — it can never grant a permission the host policy withholds — and focused working directives are injected so the agent stays on-task with less supervision.
+- **Custom Studios without code changes.** New task workspaces can be declared as user-defined manifests and discovered at runtime, so the workspace set grows with your workflows.
+- **The agent web browser** gives the agent its own isolated browser: per-tab session partitions, accessibility-first page grounding, a strict prompt-injection firewall around fetched web content, per-domain capability grants, action receipts, recorded-and-replayable workflow skills, named persistent profiles with human login handoff, and smart waits with console/network capture.
+- **A local tool bridge for other agents.** The browser workspace also exposes a local, token-authenticated tool-server endpoint over a standard open protocol, so external coding agents on your machine can drive authenticated browser tabs directly — without anything leaving the box.
+
+### 2.10 Rebuild compiled code, not just source
 - **Fingerprint anything** — every function or passage is reduced to a numeric fingerprint on local hardware, so anonymous code can be matched against known libraries in milliseconds instead of hours of manual review.
 - **Translate console machine code into clean C++** — per-console interpreters feed a single shared intermediate representation, and generated output is compiled and compared against the original behavior before it is accepted.
 - **Recover intent from stripped binaries** — compiler fingerprinting, jump-table resolution and vtable scanning, each under a strict propose-and-prove rule in which a solver must confirm every claim.
-- These capabilities are described in full in section 12, and every one of them runs on the operator's own hardware.
+- These capabilities are described in full in section 11, and every one of them runs on the operator's own hardware.
 
 ---
 
@@ -187,7 +195,7 @@ CHRONOS encodes an explicit **pre-completion verification discipline**: an engin
 
 The architectural significance is that quality standards are **externalised into executable checks** rather than left in prose. The same tools used to build are the tools used to prove the build is correct.
 
-The discipline extends to the recompilation toolchain described in section 12: no translation is accepted until its generated output has been compiled and compared against the original behavior, and no detective finding is published until a mathematical solver has proved it.
+The discipline extends to the recompilation toolchain described in section 11: no translation is accepted until its generated output has been compiled and compared against the original behavior, and no detective finding is published until a mathematical solver has proved it.
 
 ---
 
@@ -230,6 +238,7 @@ A fuller treatment is in [Security & Privacy](docs/security_and_privacy.md).
 - **A validated capability registry, not a hard-coded tool set.** Every capability is schema-described and parameter-validated before execution; malformed calls are rejected before they can touch the system, and every invocation is logged with correlation identity.
 - **Portable skill bundles.** Domain expertise ships as declarative, self-describing instruction bundles — organised by category with reference and template material — discovered and loaded without code changes. Capability extends without redeploying the engine.
 - **Standard external tool bridging.** Third-party tool servers attach over an established open protocol and integrate through the same registry, permission and validation discipline as native capability.
+- **Serving tools to other agents.** The platform can also *be* the tool server: a local, token-authenticated endpoint over the same open protocol lets external coding agents on your machine drive CHRONOS capabilities — such as the agent browser's authenticated tabs — under the same permission and audit discipline.
 
 ---
 
@@ -238,6 +247,8 @@ A fuller treatment is in [Security & Privacy](docs/security_and_privacy.md).
 | Surface | Purpose |
 | --- | --- |
 | **Desktop interface** | Native shell with embedded code editor, live workspace tree, interactive terminal, voice input/output and visual inspection |
+| **Studio launcher** | Mission control for the six task-specific workspaces (coding, binary translation, operations, everyday assistance, research & planning, agent browser) with intent routing and cross-studio handoffs |
+| **Agent web browser** | Isolated agent-operated browser with accessibility-first grounding, injection firewall, domain grants, recorded workflow skills, persistent profiles and a local tool-server bridge for external agents |
 | **Command-line surface** | Interactive and one-shot operation against the same control plane and the same durable state |
 | **Mobile companion** | Remote approvals, alert review and lightweight supervision over a private network — no cloud push dependency |
 | **Gateway control plane** | Long-lived host process arbitrates every session, holds all durable state, and dispatches scheduled work |

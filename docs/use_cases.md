@@ -124,6 +124,8 @@ Using the **mobile companion** (native Android, no cloud push dependency):
 - **Automated web UI testing & QA.** Open live web apps, click/type/navigate through multi-step flows, evaluate page state and verify visual layout without maintaining brittle standalone suites.
 - **Deep web research & documentation synthesis.** Run targeted searches, extract clean text from technical docs or papers, and store verified findings directly into persistent memory or task boards.
 - **Repeatable local web workflows.** Combine browser tools with schedules and vault-stored credentials for authenticated local dashboard checks, price/status monitoring or internal portal exports — guarded by SSRF protection.
+- **Recorded workflow skills & persistent profiles.** Record a multi-step web workflow once and replay it as a reusable skill; named persistent profiles let a human perform a login by hand once while the agent keeps using the authenticated session.
+- **Browser tabs as a shared local service.** A local, token-authenticated tool-server endpoint lets other coding agents on the same machine drive the agent browser's authenticated tabs — under the same domain grants, receipts and audit trail.
 
 ---
 
